@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counting and titles flashcards</title>
+<meta name="claude:search" content="Flashcards for counting from one to ten in Japanese and in Korean, as used in martial arts classes. Flip between the number and the word with its kanji or hangul and a say-it-like guide, sort cards into know and still learning, take a multiple choice Learn quiz, race the clock in a Match game, and browse the full list. A third set covers teacher titles such as Sensei and Sa Bum Nim. Dark blue cards on a darker blue background with light blue words, like a flashcard study set.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Shared CHL study-app style (from vital-points/index.html). Fonts: Figtree via Google Fonts. */
+
+:root{color-scheme:dark;--bg:#0f1222;--card:light-dark(#fff,#1d2238);--ink:light-dark(#2e3856,#eef0fa);--soft:#a8b0cc;--line:#2f3654;--acc:light-dark(#272a55,#a9bcd8);--acc2:light-dark(#e6ebf2,#2b3352);--steel:light-dark(#667ea0,#8aa2c6);--hi:light-dark(#4d6690,#a9bcd8);--onacc:light-dark(#fff,#14172f);--ok:#3ad69b;--okbg:light-dark(#e3f7ef,#123326);--bad:#ff7a63;--badbg:light-dark(#fdeae6,#3a1f1b);--sh:0 4px 16px light-dark(rgba(46,56,86,.10),rgba(0,0,0,.4))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 56px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--acc);display:grid;place-items:center;color:var(--onacc);font-weight:800;font-size:15px;flex:none}
+h1{font-size:clamp(26px,4.5vw,34px);line-height:1.1;margin:0;font-weight:800}
+.sub{color:var(--soft);font-size:15px;margin:2px 0 0}
+select,button{font:inherit;font-size:16px;color:var(--ink)}
+select{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);padding:0 12px;font-weight:700;margin-inline-start:auto}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0}
+.modes button{min-height:52px;border:0;border-radius:10px;background:var(--card);box-shadow:var(--sh);font-weight:700;cursor:pointer;border-bottom:4px solid transparent}
+.modes button[aria-selected=true]{border-bottom-color:var(--steel)}
+.modes button:hover{background:var(--acc2)}
+button:focus-visible,select:focus-visible,.flip:focus-visible,.tile:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.btn:hover{background:var(--acc2)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.round{width:52px;height:52px;padding:0;border-radius:50%;font-size:22px;display:grid;place-items:center}
+.view{display:none}.view.on{display:block}
+/* flashcards */
+.flip{perspective:1600px;height:min(62vh,520px);min-height:340px;cursor:pointer;border-radius:16px}
+.inner{position:relative;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.turned .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:16px;box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;gap:14px;overflow:auto}
+.face.b{transform:rotateY(180deg)}
+.face .lbl{position:absolute;top:14px;inset-inline-start:18px;color:var(--soft);font-size:14px;font-weight:700}
+.face .term{font-size:clamp(28px,5vw,42px);font-weight:800;line-height:1.15}
+.face .def{font-size:clamp(18px,2.6vw,22px);max-width:40ch;text-align:start}
+.face .def ul,.face .def ol{margin:4px 0 0;padding-inline-start:22px}
+.face .tap{color:var(--soft);font-size:14px}
+.pic{background:#fff;border-radius:10px;padding:6px;display:grid;place-items:center;flex:1 1 auto;min-height:0;max-height:100%}
+.pic svg{display:block;height:100%;width:auto;max-width:100%;max-height:100%}
+.face.split{flex-direction:row;text-align:start;gap:24px}
+.face.split .pic{flex:0 1 46%;height:100%}
+.face.split .txt{flex:1 1 0;display:flex;flex-direction:column;gap:10px}
+svg .pt{fill:#c8102e;stroke:#fff;stroke-width:2}
+svg .ring{fill:none;stroke:#c8102e;stroke-width:4}
+@media (prefers-reduced-motion:no-preference){svg .ring{animation:p 1.4s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes p{from{transform:scale(.6);opacity:1}to{transform:scale(1.9);opacity:0}}}
+@media (prefers-reduced-motion:reduce){.inner{transition:none}}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px;flex-wrap:wrap}
+.ctrl .n{font-weight:800;min-width:70px;text-align:center}
+.sortb{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+.sortb .btn.bad{border-color:var(--bad);color:var(--bad)}
+.sortb .btn.good{border-color:var(--ok);color:var(--ok)}
+.opts{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.opts .btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:18px}
+.prog i{display:block;height:100%;width:0;background:var(--steel);transition:width .3s}
+.tally{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;margin-top:6px;font-weight:700}
+.tally .k{color:var(--ok)}.tally .l{color:var(--bad)}
+/* learn */
+.q{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:24px;display:grid;gap:16px}
+.q .qtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.q .qtop.solo{grid-template-columns:minmax(0,1fr)}
+.q .pic{height:300px}
+.q .prompt{font-size:clamp(20px,3vw,26px);font-weight:700;line-height:1.3}
+.q .small{color:var(--soft);font-size:14px;font-weight:700}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.choices button{min-height:60px;text-align:start;padding:10px 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;line-height:1.35}
+.choices button:hover:enabled{border-color:var(--soft)}
+.choices button.right{border-color:var(--ok);background:var(--okbg)}
+.choices button.wrong{border-color:var(--bad);background:var(--badbg)}
+.fb{font-weight:800;min-height:1.5em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.done{text-align:center;padding:36px 20px}
+.done .big{font-size:52px;font-weight:800;color:var(--acc);line-height:1}
+/* match */
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.timer{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{min-height:120px;background:var(--card);border-radius:12px;box-shadow:var(--sh);border:2px solid transparent;padding:10px;font-weight:600;font-size:15px;line-height:1.3;cursor:pointer;display:grid;place-items:center;text-align:center;color:var(--ink)}
+.tile.sel{border-color:var(--acc)}
+.tile.bad{border-color:var(--bad);background:var(--badbg)}
+.tile.gone{visibility:hidden}
+/* terms */
+.terms{display:grid;gap:10px}
+.row{background:var(--card);border-radius:12px;box-shadow:var(--sh);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;padding:16px 18px;align-items:start}
+.row b{font-size:17px}
+.row .d{border-inline-start:2px solid var(--line);padding-inline-start:16px}
+.row .d ul,.row .d ol{margin:0;padding-inline-start:20px}
+.src{color:var(--soft);font-size:13px;margin-top:28px}
+@media(max-width:640px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.face.split{flex-direction:column;text-align:center}.face.split .pic{flex:1 1 auto;height:auto;width:100%}.face.split .txt{flex:none}.flip{height:min(70vh,560px)}.q .qtop{grid-template-columns:minmax(0,1fr)}.q .pic{height:220px}.choices{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{min-height:96px;font-size:14px}.row{grid-template-columns:minmax(0,1fr)}.row .d{border-inline-start:0;padding-inline-start:0}select{margin-inline-start:0;width:100%}}
+
+
+.face .num{font-size:clamp(90px,16vw,150px);font-weight:800;line-height:1;color:#ff5468}
+.face .seq{font-size:clamp(17px,2.4vw,21px);line-height:1.55;max-width:52ch;text-align:start}
+.seq b{color:#ff5468;font-weight:800}
+.seq em{font-style:normal;background:#4a2030;border-radius:4px;padding:0 3px}
+.face.b{justify-content:safe center}
+.choices.long{grid-template-columns:minmax(0,1fr)}
+.choices.long button{font-weight:500;font-size:15px}
+.grid.long{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.long .tile{font-size:14px;font-weight:500;text-align:start;place-items:center start}
+.grid.long .tile.n{font-size:26px;font-weight:800;text-align:center;place-items:center}
+.row .d.seq{font-size:16px}
+@media(max-width:640px){.grid.long{grid-template-columns:minmax(0,1fr)}}
+
+
+/* compact: everything fits on one screen */
+.sets{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:10px;padding:2px}
+.sets button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;font-size:15px}
+.sets button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.wrap{padding:12px 12px 32px}
+.top{gap:10px}.logo{width:34px;height:34px;font-size:13px}
+h1{font-size:clamp(22px,3.6vw,28px)}.sub{font-size:13px;margin:0}
+select{min-height:40px}
+.modes{margin:10px 0;gap:6px}.modes button{min-height:40px;font-size:15px;border-bottom-width:3px}
+.flip{height:clamp(240px,calc(100dvh - 340px),440px);min-height:240px}
+.face{padding:34px 20px 16px;gap:8px;justify-content:center}
+.face .lbl{top:10px;font-size:13px}
+.face .num{font-size:clamp(56px,10vw,96px)}
+.face .term{font-size:clamp(20px,3.4vw,28px)}
+.face .seq{font-size:clamp(15px,1.9vw,18px);line-height:1.45}
+.face .tap{font-size:13px}
+.ctrl{gap:8px;margin-top:10px}
+.ctrl .btn.bad{border-color:var(--bad);color:var(--bad)}.ctrl .btn.good{border-color:var(--ok);color:var(--ok)}
+.round{width:44px;height:44px;font-size:19px}.ctrl .n{min-width:56px}
+.prog{margin-top:10px;height:6px}.tally{margin-top:4px;font-size:13px}
+.opts{margin-top:8px;gap:6px}.opts .btn{min-height:38px;padding:0 14px;font-size:15px}
+.q{padding:16px;gap:10px}.choices.long button{min-height:0;padding:8px 12px;font-size:14px;line-height:1.35}
+.grid.long .tile{min-height:70px;padding:8px;font-size:13px}
+.row{padding:10px 14px;gap:12px}.row .d.seq{font-size:15px}
+.src{margin-top:16px}
+@media(max-width:640px){.modes{grid-template-columns:repeat(4,minmax(0,1fr))}.modes button{font-size:13px;padding:0 4px}.flip{height:clamp(250px,calc(100dvh - 360px),400px);min-height:250px}.ctrl{gap:5px;flex-wrap:nowrap}.ctrl .bad,.ctrl .good{padding:0 10px;font-size:14px;white-space:nowrap}.ctrl .n{min-width:40px;font-size:14px}.round{width:40px;height:40px}
+.top{flex-wrap:nowrap}.top>div:nth-child(2){flex:1 1 auto}h1{font-size:21px}.sub{font-size:12px}.sets button{min-height:36px;padding:0 11px;font-size:14px}.opts .btn{font-size:14px;padding:0 11px;min-height:36px}}
+/* counting */
+.face .num,.face .word{font-size:clamp(76px,15vw,132px);font-weight:800;line-height:1;color:var(--acc)}
+.face .word{font-size:clamp(52px,10vw,88px)}
+.face .kanji{font-size:34px;line-height:1.2;color:var(--steel)}
+.face .kanji small{font-size:15px;font-weight:600;color:var(--soft);vertical-align:middle}
+.face .say{font-size:18px;font-weight:600}
+.choices button{font-size:20px;text-align:center}
+.tile{font-size:22px;font-weight:800;min-height:96px}
+.row{grid-template-columns:56px minmax(0,1fr)}.row>b{font-size:26px;line-height:1.2;color:var(--acc)}
+@media(max-width:640px){.tile{font-size:19px;min-height:84px}.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.row .d{border-inline-start:2px solid var(--line);padding-inline-start:14px}}
+.face .ttl{font-size:clamp(38px,8vw,72px)}
+.face .mean{font-size:clamp(26px,5vw,44px);font-weight:800;line-height:1.15;color:var(--acc)}
+.face .chl{font-size:16px;line-height:1.4;background:var(--acc2);border-radius:10px;padding:8px 14px;max-width:44ch}
+.grid.titles .tile{font-size:16px}
+.trow{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.trow>b{font-size:20px}
+@media(max-width:640px){.face .say{font-size:16px}.face .chl{font-size:14px}.grid.titles{grid-template-columns:repeat(2,minmax(0,1fr))}.trow{grid-template-columns:104px minmax(0,1fr)}.trow>b{font-size:17px}}
+/* tabs between the CHL decks */
+.decks{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px;}
+.decks a{flex:1 1 0;background:var(--tab);color:#fff;text-decoration:none;font-size:15px;font-weight:700;text-align:center;white-space:nowrap;padding:8px 4px;border-radius:5px;--tab:#267fea}
+.decks a:hover,.decks a[aria-current]{--tab:#000}
+.decks a[aria-current]{box-shadow:inset 0 0 0 2px #267fea}
+.decks a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:640px){.decks{gap:3px}.decks a{flex:1 1 auto;font-size:12px;padding:10px 3px}}
+.flip{height:clamp(210px,calc(100dvh - 397px),440px);min-height:210px}
+@media(max-width:640px){.flip{height:clamp(210px,calc(100dvh - 405px),480px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="decks" aria-label="CHL flashcards"><a href="../index.html">Home</a><a href="../vital-points/index.html">Vital points</a><a href="../one-steps/index.html">One steps</a><a href="../counting/index.html" aria-current="page">Counting</a><a href="../philosophy/index.html">Philosophy</a></nav>
+  <div class="top">
+    <div class="logo" aria-hidden="true">CHL</div>
+    <div><h1>Counting and Titles</h1><p class="sub" id="sub">Dojo counting study set</p></div>
+  </div>
+  <div class="sets" id="sets" role="group" aria-label="Choose a set"></div>
+  <div class="modes" role="tablist">
+    <button role="tab" id="m-cards" aria-selected="true">Flashcards</button>
+    <button role="tab" id="m-learn" aria-selected="false">Learn</button>
+    <button role="tab" id="m-match" aria-selected="false">Match</button>
+    <button role="tab" id="m-terms" aria-selected="false">All terms</button>
+  </div>
+
+  <section class="view on" id="v-cards">
+    <div class="flip" id="flip" tabindex="0" role="button" aria-label="Flashcard, press to flip">
+      <div class="inner"><div class="face a" id="fa"></div><div class="face b" id="fb"></div></div>
+    </div>
+    <div class="ctrl">
+      <button class="btn bad" id="learning">✕ Still learning</button>
+      <button class="btn round" id="prev" aria-label="Previous card">←</button>
+      <span class="n" id="pos"></span>
+      <button class="btn round" id="next" aria-label="Next card">→</button>
+      <button class="btn good" id="know">✓ Know</button>
+    </div>
+    <div class="prog"><i id="bar"></i></div>
+    <div class="tally"><span class="l" id="tl"></span><span class="k" id="tk"></span></div>
+    <div class="opts">
+      <button class="btn" id="o-num" aria-pressed="true">Front: number</button>
+      <button class="btn" id="o-seq" aria-pressed="false">Front: word</button>
+      <button class="btn" id="shuf">Shuffle</button>
+      <button class="btn" id="restart">Restart</button>
+    </div>
+  </section>
+
+  <section class="view" id="v-learn"></section>
+
+  <section class="view" id="v-match">
+    <div class="mhead"><span class="timer" id="timer">0.0s</span><span class="sub" id="mmsg">Match each number with its word.</span><button class="btn pri" id="mstart">New game</button></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="view" id="v-terms"><div class="terms" id="terms"></div></section>
+
+  <p class="src">CHL’s lesson plans count to ten in Korean but do not spell out the words, so both sets use the common spellings from martial arts classes. In Japanese the endings are often cut short in class: “ich”, “rok”, “hach”. Title meanings are the general Tang Soo Do ones. The “At CHL” lines are not an official CHL rule: they show how CHL’s website and instructors page use each title. Keyboard: Space flips, arrow keys move.</p>
+</div>
+<script>
+{
+const JA=[
+ [1,"Ichi","一","ee-chee"],
+ [2,"Ni","二","nee"],
+ [3,"San","三","sahn"],
+ [4,"Shi","四","shee","Also yon"],
+ [5,"Go","五","goh"],
+ [6,"Roku","六","roh-koo"],
+ [7,"Shichi","七","shee-chee","Also nana"],
+ [8,"Hachi","八","hah-chee"],
+ [9,"Ku","九","koo","Also kyu (kyoo)"],
+ [10,"Ju","十","joo"]
+].map(([num,n,k,say,alt])=>({num,n,k,say,alt}));
+const KO=[
+ [1,"Hana","하나","hah-nah"],
+ [2,"Dul","둘","dool"],
+ [3,"Set","셋","set"],
+ [4,"Net","넷","net"],
+ [5,"Dasot","다섯","dah-sut"],
+ [6,"Yosot","여섯","yuh-sut"],
+ [7,"Ilgop","일곱","eel-gohp"],
+ [8,"Yodol","여덟","yuh-dull"],
+ [9,"Ahop","아홉","ah-hohp"],
+ [10,"Yol","열","yull"]
+].map(([num,n,k,say])=>({num,n,k,say}));
+const TI=[
+ ["Sensei","先生","Kanji","ja","sen-say","Teacher","Japanese word.","1st and 2nd degree black belts, and some 3rd degree."],
+ ["Kyo Sa Nim","교사님","Hangul","ko","kyoh sah neem","Instructor","Korean word. Usually below 4th degree black belt.","Not found on CHL’s website."],
+ ["Sa Bum Nim","사범님","Hangul","ko","sah bum neem","Master instructor","Korean word. Usually 4th degree black belt or higher.","Also written SBN. Used from 3rd degree up, though some 3rd degrees are called Sensei."],
+ ["Kwan Jang Nim","관장님","Hangul","ko","kwahn jahng neem","Grandmaster, or head of the style","Korean word.","The title used is Grand Master, 8th degree black belt."]
+].map(([n,k,script,lang,say,w,more,chl])=>({n,k,script,lang,say,w,more,chl}));
+const DECKS=[
+ {label:'Japanese 1–10',name:'Japanese',lang:'ja',script:'Kanji',cards:JA},
+ {label:'Korean 1–10',name:'Korean',lang:'ko',script:'Hangul',cards:KO},
+ {label:'Titles',titles:true,cards:TI}
+];
+const $=i=>document.getElementById(i);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fresh=d=>({order:DECKS[d].cards.map((_,i)=>i),i:0,know:[],learn:[]});
+let st={deck:0,mode:'cards',front:'num',turned:false,decks:DECKS.map((_,d)=>fresh(d))};
+const D=()=>DECKS[st.deck],St=()=>st.decks[st.deck];
+$('sets').innerHTML=DECKS.map((d,i)=>`<button id="set${i}" aria-pressed="false">${d.label}</button>`).join('');
+const markSet=()=>DECKS.forEach((_,i)=>$('set'+i).setAttribute('aria-pressed',i===st.deck));
+const titleFace=(c,lbl,tap)=>`<span class="lbl">${lbl}</span><div class="word ttl">${c.n}</div>${tap?'<span class="tap">What does this title mean? Click the card to flip</span>':`<div class="kanji"><small>${c.script}</small> <span lang="${c.lang}">${c.k}</span></div><div class="say">Say “${c.say}”</div>`}`;
+const meanFace=(c,lbl,tap)=>`<span class="lbl">${lbl}</span><div class="mean">${c.w}</div>${tap?'<span class="tap">Which title is this? Click the card to flip</span>':`<div class="say">${c.more}</div><div class="chl"><b>At CHL:</b> ${c.chl}</div>`}`;
+const numFace=(c,lbl,tap)=>`<span class="lbl">${lbl}</span><div class="num">${c.num}</div>${tap?'<span class="tap">Say it in ${D().name}, then click the card to flip</span>':`<div class="kanji"><small>${D().script}</small> <span lang="${D().lang}">${c.k}</span></div>`}`;
+const wordFace=(c,lbl,tap)=>`<span class="lbl">${lbl}</span><div class="word">${c.n}</div>${tap?'<span class="tap">Which number is this? Click the card to flip</span>':`<div class="kanji"><small>${D().script}</small> <span lang="${D().lang}">${c.k}</span></div><div class="say">Say “${c.say}”</div>${c.alt?`<div class="say">${c.alt}</div>`:''}`}`;
+function renderCards(){
+  const d=D(),s=St(),N=d.cards.length,c=d.cards[s.order[s.i]];
+  if(d.titles){if(st.front==='num'){$('fa').innerHTML=titleFace(c,'Title',1);$('fb').innerHTML=meanFace(c,c.n,0)}else{$('fa').innerHTML=meanFace(c,'Meaning',1);$('fb').innerHTML=titleFace(c,'Answer',0)}}
+  else if(st.front==='num'){$('fa').innerHTML=numFace(c,'Number',1);$('fb').innerHTML=wordFace(c,'Answer',0)}
+  else{$('fa').innerHTML=wordFace(c,D().name,1);$('fb').innerHTML=numFace(c,'Answer',0)}
+  $('flip').classList.toggle('turned',st.turned);
+  $('o-num').textContent=d.titles?'Front: title':'Front: number';$('o-seq').textContent=d.titles?'Front: meaning':'Front: word';
+  $('pos').textContent=`${s.i+1} / ${N}`;
+  $('bar').style.width=((s.i+1)/N*100)+'%';
+  $('tl').textContent='Still learning '+s.learn.length;$('tk').textContent='Know '+s.know.length;
+  $('o-num').setAttribute('aria-pressed',st.front==='num');$('o-seq').setAttribute('aria-pressed',st.front==='seq');
+}
+const go=n=>{const s=St(),N=D().cards.length;s.i=(s.i+n+N)%N;st.turned=false;renderCards()};
+const flip=()=>{st.turned=!st.turned;$('flip').classList.toggle('turned',st.turned)};
+const sort=good=>{const s=St(),k=s.order[s.i];s.know=s.know.filter(x=>x!==k);s.learn=s.learn.filter(x=>x!==k);(good?s.know:s.learn).push(k);go(1)};
+$('flip').onclick=flip;
+$('flip').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('know').onclick=()=>sort(true);$('learning').onclick=()=>sort(false);
+$('shuf').onclick=()=>{const s=St();s.order=shuffle(s.order);s.i=0;st.turned=false;renderCards()};
+$('restart').onclick=()=>{st.decks[st.deck]=fresh(st.deck);st.turned=false;renderCards()};
+$('o-num').onclick=()=>{st.front='num';st.turned=false;renderCards()};
+$('o-seq').onclick=()=>{st.front='seq';st.turned=false;renderCards()};
+document.addEventListener('keydown',e=>{if(st.mode!=='cards'||/BUTTON|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key===' '&&e.target===document.body){e.preventDefault();flip()}});
+
+/* Learn: multiple choice, missed cards come back */
+let L=null;
+function newLearn(){L={queue:shuffle(D().cards.map((_,i)=>i)),right:0,tries:0,total:D().cards.length,done:new Set()};askLearn()}
+function askLearn(){
+  const d=D(),v=$('v-learn');
+  if(!L.queue.length){v.innerHTML=`<div class="q done"><div class="big">${Math.round(L.right/L.tries*100)}%</div><p class="prompt">You learned all ${L.total} ${d.titles?'titles':'numbers'}.</p><p class="small">${L.right} right out of ${L.tries} answers.</p><p><button class="btn pri" id="lagain">Learn again</button></p></div>`;$('lagain').onclick=newLearn;return}
+  const k=L.queue[0],c=d.cards[k],pool=d.cards.map((_,i)=>i).filter(i=>i!==k);
+  const jp=Math.random()<.5,opts=shuffle([k,...shuffle(pool).slice(0,3)]);
+  v.innerHTML=`<div class="q"><div class="small">${L.done.size} of ${L.total} learned</div>
+  <div class="prog" style="margin:0"><i style="width:${L.done.size/L.total*100}%"></i></div>
+  <div><div class="small">${d.titles?(jp?"Title":"Meaning"):jp?d.name:"Number"}</div><div class="prompt">${d.titles?(jp?`What does “${c.n}” mean?`:`Which title means “${c.w}”?`):jp?`Which number is “${c.n}”?`:`How do you say ${c.num} in ${d.name}?`}</div></div>
+  <div class="small">Choose an answer</div>
+  <div class="choices">${opts.map(i=>`<button data-i="${i}">${jp?(d.titles?d.cards[i].w:d.cards[i].num):d.cards[i].n}</button>`).join('')}</div>
+  <div class="fb" id="fbk" aria-live="polite"></div></div>`;
+  v.querySelectorAll('.choices button').forEach(b=>b.onclick=()=>{
+    const ok=+b.dataset.i===k;L.tries++;
+    v.querySelectorAll('.choices button').forEach(x=>{x.disabled=true;if(+x.dataset.i===k)x.classList.add('right')});
+    if(!ok)b.classList.add('wrong');
+    $('fbk').className='fb '+(ok?'ok':'no');
+    $('fbk').innerHTML=ok?'Nice work!':'Not quite. The right answer is marked in green. <button class="btn" id="lnext" style="margin-inline-start:8px">Continue</button>';
+    L.queue.shift();
+    if(ok){L.right++;L.done.add(k);setTimeout(askLearn,1100)}else{L.queue.splice(Math.min(3,L.queue.length),0,k);$('lnext').onclick=askLearn;$('lnext').focus()}
+  });
+}
+
+/* Match */
+let M=null,tick=null;
+function newMatch(){
+  const d=D(),picks=shuffle(d.cards.map((_,i)=>i)).slice(0,6);
+  const tiles=shuffle(picks.flatMap(k=>[{k,t:d.titles?d.cards[k].w:String(d.cards[k].num),n:1},{k,t:d.cards[k].n}]));
+  M={tiles,sel:null,left:picks.length,t0:performance.now()};
+  $('grid').innerHTML=tiles.map((x,i)=>`<button class="tile${x.n?' n':''}" data-i="${i}">${x.t}</button>`).join('');
+  $('grid').classList.toggle('titles',!!d.titles);$('mmsg').textContent=d.titles?'Match each title with its meaning.':'Match each number with its '+d.name+' word.';
+  clearInterval(tick);tick=setInterval(()=>$('timer').textContent=((performance.now()-M.t0)/1000).toFixed(1)+'s',100);
+  $('grid').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;if(M.sel===null){M.sel=i;b.classList.add('sel');return}
+    const a=$('grid').querySelector(`[data-i="${M.sel}"]`);
+    if(M.sel===i){a.classList.remove('sel');M.sel=null;return}
+    if(M.tiles[M.sel].k===M.tiles[i].k){a.classList.add('gone');b.classList.add('gone');M.left--;
+      if(!M.left){clearInterval(tick);$('mmsg').textContent=`All matched in ${((performance.now()-M.t0)/1000).toFixed(1)} seconds!`}}
+    else{a.classList.add('bad');b.classList.add('bad');setTimeout(()=>{a.classList.remove('bad','sel');b.classList.remove('bad')},500)}
+    a.classList.remove('sel');M.sel=null;
+  });
+}
+$('mstart').onclick=newMatch;
+
+function renderTerms(){$('terms').innerHTML=D().cards.map(c=>D().titles?`<div class="row trow"><b>${c.n}</b><div class="d"><b>${c.w}</b><br>${c.more}<br>At CHL: ${c.chl}<br>Say “${c.say}”. ${c.script} <span lang="${c.lang}">${c.k}</span></div></div>`:`<div class="row"><b>${c.num}</b><div class="d"><b>${c.n}</b> <br>Say “${c.say}”${c.alt?`. ${c.alt}`:""}. ${D().script} <span lang="${D().lang}">${c.k}</span></div></div>`).join('')}
+
+function setMode(m){
+  st.mode=m;['cards','learn','match','terms'].forEach(x=>{$('m-'+x).setAttribute('aria-selected',x===m);$('v-'+x).classList.toggle('on',x===m)});
+  if(m!=='match')clearInterval(tick);
+  if(m==='cards')renderCards();if(m==='learn')newLearn();if(m==='match')newMatch();if(m==='terms')renderTerms();
+}
+const subT=()=>$('sub').textContent=D().titles?'4 teacher titles':D().cards.length+' numbers in '+D().name;
+['cards','learn','match','terms'].forEach(x=>$('m-'+x).onclick=()=>setMode(x));
+DECKS.forEach((_,i)=>$('set'+i).onclick=()=>{st.deck=i;st.turned=false;markSet();subT();setMode(st.mode)});
+const h=window.claude?.hot;
+h?.snapshot?.(()=>({deck:st.deck,mode:st.mode,front:st.front,decks:st.decks}));
+const start=x=>{if(x&&Array.isArray(x.decks)&&x.decks.length===DECKS.length&&x.decks.every((y,i)=>y.order?.length===DECKS[i].cards.length&&Array.isArray(y.know)))Object.assign(st,x,{turned:false});markSet();subT();setMode(st.mode||'cards')};
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>

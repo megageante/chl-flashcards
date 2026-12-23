@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHL flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Shared CHL study-app style (from vital-points/index.html). Fonts: Figtree via Google Fonts. */
+
+:root{color-scheme:dark;--bg:#0f1222;--card:light-dark(#fff,#1d2238);--ink:light-dark(#2e3856,#eef0fa);--soft:#a8b0cc;--line:#2f3654;--acc:light-dark(#272a55,#a9bcd8);--acc2:light-dark(#e6ebf2,#2b3352);--steel:light-dark(#667ea0,#8aa2c6);--hi:light-dark(#4d6690,#a9bcd8);--onacc:light-dark(#fff,#14172f);--ok:#3ad69b;--okbg:light-dark(#e3f7ef,#123326);--bad:#ff7a63;--badbg:light-dark(#fdeae6,#3a1f1b);--sh:0 4px 16px light-dark(rgba(46,56,86,.10),rgba(0,0,0,.4))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 56px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--acc);display:grid;place-items:center;color:var(--onacc);font-weight:800;font-size:15px;flex:none}
+h1{font-size:clamp(26px,4.5vw,34px);line-height:1.1;margin:0;font-weight:800}
+.sub{color:var(--soft);font-size:15px;margin:2px 0 0}
+select,button{font:inherit;font-size:16px;color:var(--ink)}
+select{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);padding:0 12px;font-weight:700;margin-inline-start:auto}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0}
+.modes button{min-height:52px;border:0;border-radius:10px;background:var(--card);box-shadow:var(--sh);font-weight:700;cursor:pointer;border-bottom:4px solid transparent}
+.modes button[aria-selected=true]{border-bottom-color:var(--steel)}
+.modes button:hover{background:var(--acc2)}
+button:focus-visible,select:focus-visible,.flip:focus-visible,.tile:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.btn:hover{background:var(--acc2)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.round{width:52px;height:52px;padding:0;border-radius:50%;font-size:22px;display:grid;place-items:center}
+.view{display:none}.view.on{display:block}
+/* flashcards */
+.flip{perspective:1600px;height:min(62vh,520px);min-height:340px;cursor:pointer;border-radius:16px}
+.inner{position:relative;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.turned .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:16px;box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;gap:14px;overflow:auto}
+.face.b{transform:rotateY(180deg)}
+.face .lbl{position:absolute;top:14px;inset-inline-start:18px;color:var(--soft);font-size:14px;font-weight:700}
+.face .term{font-size:clamp(28px,5vw,42px);font-weight:800;line-height:1.15}
+.face .def{font-size:clamp(18px,2.6vw,22px);max-width:40ch;text-align:start}
+.face .def ul,.face .def ol{margin:4px 0 0;padding-inline-start:22px}
+.face .tap{color:var(--soft);font-size:14px}
+.pic{background:#fff;border-radius:10px;padding:6px;display:grid;place-items:center;flex:1 1 auto;min-height:0;max-height:100%}
+.pic svg{display:block;height:100%;width:auto;max-width:100%;max-height:100%}
+.face.split{flex-direction:row;text-align:start;gap:24px}
+.face.split .pic{flex:0 1 46%;height:100%}
+.face.split .txt{flex:1 1 0;display:flex;flex-direction:column;gap:10px}
+svg .pt{fill:#c8102e;stroke:#fff;stroke-width:2}
+svg .ring{fill:none;stroke:#c8102e;stroke-width:4}
+@media (prefers-reduced-motion:no-preference){svg .ring{animation:p 1.4s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes p{from{transform:scale(.6);opacity:1}to{transform:scale(1.9);opacity:0}}}
+@media (prefers-reduced-motion:reduce){.inner{transition:none}}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px;flex-wrap:wrap}
+.ctrl .n{font-weight:800;min-width:70px;text-align:center}
+.sortb{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+.sortb .btn.bad{border-color:var(--bad);color:var(--bad)}
+.sortb .btn.good{border-color:var(--ok);color:var(--ok)}
+.opts{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.opts .btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:18px}
+.prog i{display:block;height:100%;width:0;background:var(--steel);transition:width .3s}
+.tally{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;margin-top:6px;font-weight:700}
+.tally .k{color:var(--ok)}.tally .l{color:var(--bad)}
+/* learn */
+.q{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:24px;display:grid;gap:16px}
+.q .qtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.q .qtop.solo{grid-template-columns:minmax(0,1fr)}
+.q .pic{height:300px}
+.q .prompt{font-size:clamp(20px,3vw,26px);font-weight:700;line-height:1.3}
+.q .small{color:var(--soft);font-size:14px;font-weight:700}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.choices button{min-height:60px;text-align:start;padding:10px 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;line-height:1.35}
+.choices button:hover:enabled{border-color:var(--soft)}
+.choices button.right{border-color:var(--ok);background:var(--okbg)}
+.choices button.wrong{border-color:var(--bad);background:var(--badbg)}
+.fb{font-weight:800;min-height:1.5em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.done{text-align:center;padding:36px 20px}
+.done .big{font-size:52px;font-weight:800;color:var(--acc);line-height:1}
+/* match */
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.timer{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{min-height:120px;background:var(--card);border-radius:12px;box-shadow:var(--sh);border:2px solid transparent;padding:10px;font-weight:600;font-size:15px;line-height:1.3;cursor:pointer;display:grid;place-items:center;text-align:center;color:var(--ink)}
+.tile.sel{border-color:var(--acc)}
+.tile.bad{border-color:var(--bad);background:var(--badbg)}
+.tile.gone{visibility:hidden}
+/* terms */
+.terms{display:grid;gap:10px}
+.row{background:var(--card);border-radius:12px;box-shadow:var(--sh);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;padding:16px 18px;align-items:start}
+.row b{font-size:17px}
+.row .d{border-inline-start:2px solid var(--line);padding-inline-start:16px}
+.row .d ul,.row .d ol{margin:0;padding-inline-start:20px}
+.src{color:var(--soft);font-size:13px;margin-top:28px}
+@media(max-width:640px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.face.split{flex-direction:column;text-align:center}.face.split .pic{flex:1 1 auto;height:auto;width:100%}.face.split .txt{flex:none}.flip{height:min(70vh,560px)}.q .qtop{grid-template-columns:minmax(0,1fr)}.q .pic{height:220px}.choices{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{min-height:96px;font-size:14px}.row{grid-template-columns:minmax(0,1fr)}.row .d{border-inline-start:0;padding-inline-start:0}select{margin-inline-start:0;width:100%}}
+
+/* tabs between the CHL decks */
+.decks{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px;}
+.decks a{flex:1 1 0;background:var(--tab);color:#fff;text-decoration:none;font-size:15px;font-weight:700;text-align:center;white-space:nowrap;padding:8px 4px;border-radius:5px;--tab:#267fea}
+.decks a:hover,.decks a[aria-current]{--tab:#000}
+.decks a[aria-current]{box-shadow:inset 0 0 0 2px #267fea}
+.decks a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:640px){.decks{gap:3px}.decks a{flex:1 1 auto;font-size:12px;padding:10px 3px}}
+
+.wrap{padding:12px 12px 32px}
+.top{margin:14px 0 18px}
+.list{display:grid;gap:12px}
+.list a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 16px;padding:20px 22px;border-radius:14px;background:var(--card);box-shadow:var(--sh);color:var(--ink);text-decoration:none;border-inline-start:10px solid #667ea0}
+.list a:hover{background:var(--acc2)}
+.list a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.list b{font-size:22px;line-height:1.2;color:var(--acc)}
+.list span{grid-column:1;color:var(--soft)}
+.list i{grid-column:2;grid-row:1/3;font-style:normal;font-size:24px;color:var(--steel)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="decks" aria-label="CHL flashcards"><a href="./index.html" aria-current="page">Home</a><a href="./vital-points/index.html">Vital points</a><a href="./one-steps/index.html">One steps</a><a href="./counting/index.html">Counting</a><a href="./philosophy/index.html">Philosophy</a></nav>
+  <div class="top">
+    <div class="logo" aria-hidden="true">CHL</div>
+    <div><h1>CHL Flashcards</h1><p class="sub">Choose a deck to study</p></div>
+  </div>
+  <div class="list">
+    <a href="vital-points/index.html"><b>Vital points</b><span>24 vital points, 12 plexuses and key ideas</span><i aria-hidden="true">→</i></a>
+    <a href="one-steps/index.html"><b>One steps</b><span>The 20 basic one steps, in CHL’s own words</span><i aria-hidden="true">→</i></a>
+    <a href="counting/index.html"><b>Counting</b><span>One to ten in Japanese and Korean, and teacher titles</span><i aria-hidden="true">→</i></a>
+    <a href="philosophy/index.html"><b>Philosophy</b><span>12 ways to combat a bully, 9 forms of disrespect, 5 tenets</span><i aria-hidden="true">→</i></a>
+  </div>
+</div>
+</body>
+</html>
